@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JPEG 碎片取证工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="mast"><div class="mast-inner">
+    <div class="brand"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span>JPEG 碎片取证工作台</div>
+    <span class="local"><i></i>本机服务</span>
+  </div></header>
+  <main>
+    <div class="title-row"><div><h1>镜像分析</h1><p>从原始字节重组 JPEG，核对候选内容和物理来源。</p></div>
+      <button id="export" class="secondary" disabled>导出 JSON 清单</button></div>
+    <div class="workspace">
+      <section class="panel left" aria-labelledby="input-title">
+        <h2 id="input-title">证据输入</h2>
+        <form id="settings">
+          <label class="field-label" for="sample">演示镜像</label>
+          <select id="sample"><option value="">选择样本…</option></select>
+          <label class="upload" for="file"><span class="upload-icon" aria-hidden="true">↑</span>
+            <strong id="upload-label">选择本地镜像</strong><span>原始二进制文件 · 最多 16 MiB</span>
+            <input id="file" type="file">
+          </label>
+          <div class="section-divider"></div>
+          <h2>搜索设置</h2>
+          <label class="field-label" for="mode">恢复模式</label>
+          <select id="mode"><option value="gap">双片段搜索（含乱序）</option><option value="contiguous">仅连续区间</option></select>
+          <div class="field-pair">
+            <div><label class="field-label" for="sector">扇区大小 / B</label>
+              <select id="sector"><option>256</option><option selected>512</option><option>1024</option><option>2048</option><option>4096</option></select></div>
+            <div><label class="field-label" for="limit">单片上限 / 扇区</label><input id="limit" type="number" min="1" max="64" value="12" required></div>
+          </div>
+          <button id="run" class="primary" type="submit">运行分析 <span aria-hidden="true">→</span></button>
+        </form>
+        <div id="feedback" role="status" aria-live="polite"></div>
+      </section>
+      <section class="output" aria-label="分析结果" aria-live="polite">
+        <div class="panel summary"><div class="section-head"><h2>分析概览</h2><span id="state" class="status muted">待分析</span></div>
+          <div class="metrics">
+            <div><span>文件头</span><strong id="heads">—</strong></div>
+            <div><span>已验证布局</span><strong id="attempts">—</strong></div>
+            <div><span>候选文件</span><strong id="count">—</strong></div>
+          </div>
+          <div id="input-meta" class="meta" hidden><span id="input-name"></span><code id="input-hash"></code></div>
+        </div>
+        <div class="panel results"><div class="section-head"><h2>恢复结果</h2><span id="result-tag" class="minor"></span></div>
+          <div id="results"><p class="empty">选择镜像并运行分析后，这里会显示候选图像、SHA-256 和字节区间。</p></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body></html>
